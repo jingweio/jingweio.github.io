@@ -1,23 +1,14 @@
+# Top navigation bar, listed left-to-right (custom.css keeps this order on desktop and mobile).
 main:
 
-#  - title: "Contact"
-#    url: ./#contact
-#    right: true
+  - title: "Bio"
+    url: ./#about-me
 
-#  - title: "Conferences & Events"
-#    url: ./#conferences
-
-  - title: "Publications"
-    url: ./#publications
-
-#  - title: "Projects"
-#    url: ./#projects
+  - title: "Research"
+    url: ./#research
 
   - title: "News"
     url: ./#news
 
-#  - title: "Blogs"
-#    url: ./blog/
-
-  - title: "Bio"
-    url: ./#about-me
+  - title: "Publications"
+    url: ./#publications

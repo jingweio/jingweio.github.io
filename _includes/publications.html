@@ -1,0 +1,29 @@
+<h2 id="publications" class="section-title">Publications <span class="section-aside">[<a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>]</span></h2>
+
+<p class="section-note">* Equal contribution.</p>
+
+{%- comment -%}
+  Each group is listed newest first by `year`. Looping over the distinct years
+  (rather than using `sort`) keeps same-year entries in their file order.
+{%- endcomment %}
+<div class="publications">
+
+<h3 class="pub-group">Under Revision</h3>
+<ol class="bibliography">
+{%- assign group = site.data.publications.under_review -%}
+{%- assign years = group | map: "year" | uniq | sort | reverse -%}
+{%- for y in years -%}{%- for pub in group -%}{%- if pub.year == y %}
+{% include pub_item.html pub=pub preprint="yes" %}
+{%- endif -%}{%- endfor -%}{%- endfor %}
+</ol>
+
+<h3 class="pub-group">Peer-Reviewed Publications</h3>
+<ol class="bibliography">
+{%- assign group = site.data.publications.peer_reviewed -%}
+{%- assign years = group | map: "year" | uniq | sort | reverse -%}
+{%- for y in years -%}{%- for pub in group -%}{%- if pub.year == y %}
+{% include pub_item.html pub=pub %}
+{%- endif -%}{%- endfor -%}{%- endfor %}
+</ol>
+
+</div>

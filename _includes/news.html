@@ -1,0 +1,36 @@
+{%- comment -%}
+  News from _data/news.yml, limited to the current year and the two before it.
+  Build-time filter: from the site build date. Runtime filter (script below):
+  from the visitor's clock, so items keep aging out even without a rebuild.
+{%- endcomment -%}
+{%- assign news_window = 3 -%}
+{%- assign build_year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign min_year = build_year | minus: news_window | plus: 1 -%}
+<div id="news-section" class="news-section">
+<h2 id="news" class="section-title">News</h2>
+
+<ul class="news-list" data-window="{{ news_window }}">
+  {%- for item in site.data.news %}
+  {%- assign y = item.date | slice: 0, 4 | plus: 0 %}
+  {%- if y >= min_year %}
+  <li data-year="{{ y }}"><span class="news-date">{{ item.date | append: "-01" | date: "%b %Y" }}</span><span class="news-body">{{ item.text }}</span></li>
+  {%- endif %}
+  {%- endfor %}
+</ul>
+</div>
+<script>
+  (function () {
+    var list = document.querySelector(".news-list[data-window]");
+    if (!list) return;
+    var minYear = new Date().getFullYear() - parseInt(list.getAttribute("data-window"), 10) + 1;
+    Array.prototype.forEach.call(list.querySelectorAll("li[data-year]"), function (li) {
+      if (parseInt(li.getAttribute("data-year"), 10) < minYear) li.parentNode.removeChild(li);
+    });
+    if (!list.querySelector("li")) {
+      // Nothing recent: hide the section and its navigation link.
+      document.getElementById("news-section").style.display = "none";
+      var nav = document.querySelector('#myLinks a[href$="#news"]');
+      if (nav) nav.style.display = "none";
+    }
+  })();
+</script>

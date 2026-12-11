@@ -1,0 +1,9 @@
+@inproceedings{guo2016adaptive,
+  title={Adaptive Active Contour Model Based Automatic Tongue Image Segmentation},
+  author={Guo, Jingwei and Yang, Yikang and Wu, Qingwei and Su, Jionglong and Ma, Fei},
+  booktitle={2016 9th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)},
+  pages={1386--1390},
+  year={2016},
+  organization={IEEE},
+  doi={10.1109/CISP-BMEI.2016.7852933}
+}

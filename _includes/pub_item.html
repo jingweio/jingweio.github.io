@@ -1,0 +1,26 @@
+{% assign p = include.pub %}{% assign title_link = p.pdf | default: p.arxiv | default: p.doi %}
+<li id="{{ p.id }}">
+<div class="pub-row">
+  <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
+    {% if p.image %}<img src="{{ p.image }}" class="teaser img-fluid z-depth-1" alt="{{ p.title | strip_html | escape }}" loading="lazy">{% endif %}
+    <abbr class="badge{% if include.preprint %} badge-preprint{% endif %}">{{ p.badge }}</abbr>
+  </div>
+  <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
+    <div class="title">{% if title_link %}<a href="{{ title_link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+    <div class="author">{{ p.authors }}</div>
+    <div class="periodical">
+      {% if p.venue %}<em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}{% endif %}
+      {% if p.status %}<em class="pub-status">{{ p.status }}</em>{% endif %}
+    </div>
+    <div class="links">
+      {% if p.pdf %}<a href="{{ p.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">PDF</a>{% endif %}
+      {% if p.arxiv %}<a href="{{ p.arxiv }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">arXiv</a>{% endif %}
+      {% if p.doi %}<a href="{{ p.doi }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">DOI</a>{% endif %}
+      {% if p.code %}<a href="{{ p.code }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Code</a>{% endif %}
+      {% if p.page %}<a href="{{ p.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Poster</a>{% endif %}
+      {% if p.bibtex %}<a href="{{ p.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">BibTeX</a>{% endif %}
+      {% if p.award %}<span class="pub-award">{{ p.award }}</span>{% endif %}
+    </div>
+  </div>
+</div>
+</li>

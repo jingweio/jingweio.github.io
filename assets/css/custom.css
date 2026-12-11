@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Homepage components layered on top of the minimal-light theme.
+   Palette follows the theme: navy #002D72, link #39c, accent red #e74d3c.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; }
+
+/* Keep anchored headings / entries clear of the fixed top navigation bar. */
+[id] { scroll-margin-top: 64px; }
+
+/* ---------- Page width ----------
+   The theme uses a fixed 960px wrapper (232px sidebar + 650px content).
+   On desktop the page (sidebar's left edge to the content's right edge)
+   spans 80% of the viewport, centred; sidebar and gutter scale with it. */
+:root {
+  --page-w: 80vw;
+  --sidebar-w: clamp(205px, 14vw, 260px);
+  --gutter: clamp(30px, 2.6vw, 48px);
+  /* rem base: also sizes the theme's rem-based parts (publication badges,
+     buttons). */
+  font-size: 18px;
+}
+
+@media screen and (min-width: 961px) {
+  .wrapper {
+    width: var(--page-w);
+    max-width: none;
+    padding: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  header, footer { width: var(--sidebar-w); }
+  header { padding-top: 84px; }
+  section { width: calc(100% - var(--sidebar-w) - var(--gutter)); padding-top: 16px; }
+}
+
+/* ---------- Typography ---------- */
+body { font-size: 20px; line-height: 1.55; }
+h1 { font-size: 34px; }
+header position { font-size: 20px; }
+header autocolor { font-size: 18px; }
+header email { font-size: 16px; overflow-wrap: anywhere; }
+
+/* ---------- Top navigation ---------- */
+.topnav a.normal { font-size: 19px; }
+@media screen and (min-width: 961px) {
+  /* Natural left-to-right order; right edge aligned with the content column. */
+  .topnav #myLinks {
+    float: right;
+    display: block;
+    margin-right: calc((100vw - var(--page-w)) / 2);
+  }
+  .topnav #myLinks a.normal { float: left; }
+}
+@media screen and (max-width: 960px) {
+  /* Without a logo the bar has no in-flow content on small screens; keep it
+     tall enough to show the hamburger button. */
+  .topnav { min-height: 46px; }
+  .topnav #myLinks { padding-top: 46px; }
+  .topnav #myLinks a.normal { font-size: 18px; }
+}
+
+/* ---------- Section headings ---------- */
+h2.section-title {
+  margin: 44px 0 14px;
+  padding-bottom: 6px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-bottom: 1px solid #e5e5e5;
+}
+h2.section-title--first { margin-top: 58px; }
+.section-aside { font-size: 17px; }
+.section-note { font-size: 17px; color: #888; margin: -4px 0 0; }
+
+h3.pub-group {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #002D72;
+  margin: 22px 0 8px;
+}
+
+/* ---------- Bio: interest tags ---------- */
+.interest-tags { margin: -4px 0 8px; line-height: 2; }
+.interest-tags span {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 1px 9px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #002D72;
+  background: #f3f6fb;
+  border: 1px solid #d9e1ec;
+  border-radius: 3px;
+}
+
+/* ---------- Research: trajectory ----------
+   Stacked (narrow) layout by default; the container query below switches
+   to the left-to-right graph once the column is wide enough. trajectory.js
+   reads --tj-mode to decide whether to draw the connecting curves. */
+.trajectory { container-type: inline-size; margin: 8px 0 26px; }
+
+.tj-canvas { --tj-mode: stacked; position: relative; display: flex; flex-direction: column; gap: 12px; }
+.tj-col { display: contents; }
+.tj-links { display: none; position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
+.tj-axis { display: none; }
+/* Rail joining the stacked cards. */
+.tj-canvas::before {
+  content: ""; position: absolute; z-index: 0; left: 26px; top: 12px; bottom: 12px;
+  border-left: 2px dotted #c3ccd8;
+}
+
+.tj-node {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 7px; align-items: center;
+  padding: 11px 14px 12px;
+  background: #fff;
+  border: 1px solid #e0e5ed;
+  border-top: 3px solid var(--c);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+/* Icon sits beside the kicker; every other child spans the full card width. */
+.tj-node > * { grid-column: 1 / -1; }
+.tj-node > .tj-icon { grid-column: 1; grid-row: 1; }
+.tj-node > .tj-kicker { grid-column: 2; grid-row: 1; }
+.tj-icon {
+  display: grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 12%, #fff);
+}
+.tj-icon svg { width: 14px; height: 14px; }
+.tj-icon svg, .tj-loop svg {
+  width: 16px; height: 16px; fill: none; stroke: var(--c);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.tj-kicker {
+  font-size: 13px; font-weight: 600; line-height: 1.35; letter-spacing: 0.035em; text-transform: uppercase;
+  color: var(--c);
+}
+.tj-name { margin-top: 4px; font-size: 21px; font-weight: 600; line-height: 1.25; color: #14223a; }
+.tj-desc { font-size: 17px; line-height: 1.35; color: #5d6878; }
+.tj-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tj-chips a {
+  padding: 2px 6px;
+  font-size: 15px; line-height: 1.35; white-space: nowrap;
+  color: color-mix(in srgb, var(--c) 82%, #000);
+  background: color-mix(in srgb, var(--c) 8%, #fff);
+  border: 1px solid color-mix(in srgb, var(--c) 26%, #fff);
+  border-radius: 4px;
+}
+.tj-chips a small { font-size: 13px; opacity: 0.78; }
+.tj-chips a:hover { color: #fff; background: var(--c); border-color: var(--c); }
+.tj-next {
+  margin-top: 9px; padding-top: 6px;
+  font-size: 16px; line-height: 1.35; color: #5d6878;
+  border-top: 1px dashed #e3e7ee;
+}
+.tj-next em { color: #14223a; }
+
+.tj-hub {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  padding: 13px 15px 15px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, #fff), #fff 75%);
+  border: 1.5px solid color-mix(in srgb, var(--c) 42%, #fff);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--c) 12%, transparent);
+}
+.tj-pill {
+  align-self: flex-start;
+  padding: 1px 9px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  color: #fff; background: var(--c); border-radius: 999px;
+}
+.tj-hub-name { margin-top: 6px; font-size: 24px; font-weight: 700; line-height: 1.2; color: #14223a; }
+.tj-hub-sub { font-size: 18px; font-style: italic; line-height: 1.25; color: var(--c); }
+.tj-level {
+  margin-top: 12px; padding: 7px 10px 8px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--c) 28%, #fff);
+  border-left: 3px solid var(--c);
+  border-radius: 6px;
+}
+.tj-level-kicker {
+  display: block;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--c);
+}
+.tj-level-name { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; color: #14223a; }
+.tj-core { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 2px 0; }
+#tj-workflow { margin-top: 8px; }
+/* Dashed spine linking the model level and the workflow level. */
+.tj-core::before {
+  content: ""; position: absolute; left: 16px; top: 0; bottom: -8px;
+  border-left: 2px dashed color-mix(in srgb, var(--c) 35%, #fff);
+}
+.tj-loop {
+  position: relative;
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 10%, #fff);
+}
+.tj-core-text { font-size: 16px; font-style: italic; line-height: 1.3; color: #5d6878; }
+
+.tj-edge-label {
+  position: absolute; z-index: 3;
+  max-width: 170px; padding: 0 3px;
+  transform: translate(-50%, -50%);
+  font-size: 14px; font-style: italic; line-height: 1.2; text-align: center;
+  color: #4b5767;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.tj-legend { display: none; }
+.tj-legend span { display: flex; align-items: center; gap: 8px; font-size: 15px; font-style: italic; color: #6b7480; }
+.tj-key { display: inline-block; width: 26px; border-top: 2px solid #8796ab; }
+.tj-key--dashed { border-top: 2px dotted #8796ab; }
+
+.tj-path { fill: none; stroke-width: 2; stroke-linecap: round; }
+.tj-path--dashed { stroke-dasharray: 2 5; stroke-width: 2.2; }
+.tj-halo { fill: none; stroke-width: 8; stroke-linecap: round; opacity: 0.1; }
+.tj-dot { stroke: #fff; stroke-width: 1.5; }
+
+@container (min-width: 820px) {
+  /* Three columns (Ph.D., industry, current focus) with one gap wide enough
+     for the curves and their labels. Every card keeps its natural height;
+     the Ph.D. column alone stretches so its legend sits at the bottom. */
+  .tj-canvas {
+    --tj-mode: wide;
+    --tj-cols: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.02fr);
+    --tj-gap: clamp(68px, 7cqw, 108px);
+    display: grid;
+    grid-template-columns: var(--tj-cols);
+    column-gap: var(--tj-gap);
+    row-gap: 22px;
+    align-items: start;
+  }
+  .tj-canvas::before { display: none; }
+  .tj-col { display: flex; flex-direction: column; gap: 16px; }
+  .tj-col--phd { align-self: stretch; }
+  .tj-links { display: block; }
+  .tj-next { display: none; }
+  .tj-legend { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding: 0 0 2px 4px; }
+  .tj-core { padding: 9px 2px 4px; }
+  .tj-core::before { top: -1px; bottom: -5px; }
+  #tj-workflow { margin-top: 4px; }
+
+  .tj-axis {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--tj-cols);
+    column-gap: var(--tj-gap);
+    padding-top: 12px;
+  }
+  /* Arrowed time line under the three eras. */
+  .tj-axis::before {
+    content: ""; position: absolute; left: 0; right: 10px; top: 0;
+    border-top: 2px solid #cfd7e2;
+  }
+  .tj-axis::after {
+    content: ""; position: absolute; right: 0; top: -5px;
+    border: 6px solid transparent; border-left: 10px solid #cfd7e2; border-right: 0;
+  }
+  .tj-era { position: relative; display: flex; flex-direction: column; }
+  .tj-era::before {
+    content: ""; position: absolute; left: 0; top: -18px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; border: 2px solid #8796ab;
+  }
+  .tj-era-years { font-size: 17px; font-weight: 600; color: #002D72; }
+  .tj-era-name { font-size: 16px; color: #6b7480; }
+  .tj-era--now::before { background: #e74d3c; border-color: #e74d3c; }
+  .tj-era--now .tj-era-years { color: #e74d3c; }
+}
+
+/* ---------- Research: themes ---------- */
+.themes-wrap { container-type: inline-size; }
+.themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@container (min-width: 700px) {
+  .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.theme {
+  display: flex; flex-direction: column;
+  min-width: 0;
+  padding: 15px 16px;
+  background: #fff;
+  border: 1px solid #e0e5ed;
+  border-top: 3px solid #002D72;
+  border-radius: 8px;
+}
+.theme--current { background: #fdf8f7; border-top-color: #e74d3c; }
+.theme-tag {
+  display: block; margin-bottom: 5px;
+  font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #7a8698;
+}
+.theme--current .theme-tag { color: #e74d3c; }
+.theme h3 { margin: 0 0 10px; font-size: 22px; font-weight: 600; line-height: 1.2; color: #002D72; }
+.theme-intro { margin: 0 0 9px; font-size: 18px; line-height: 1.48; color: #333; }
+.theme-contrib { list-style: none; margin: 0; padding: 0; }
+.theme-contrib li {
+  position: relative;
+  padding: 7px 0 7px 16px;
+  font-size: 18px; line-height: 1.45;
+  border-bottom: 1px dashed #e9edf2;
+}
+.theme-contrib li:last-child { border-bottom: 0; }
+.theme-contrib li::before {
+  content: ""; position: absolute; left: 0; top: 17px;
+  width: 6px; height: 6px; border-radius: 50%; background: #92a1b7;
+}
+.theme--current .theme-contrib li::before { background: #e74d3c; }
+.theme-contrib strong { font-weight: 600; color: #14223a; }
+.venues { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; }
+.venues a {
+  padding: 1px 6px;
+  font-size: 15px; line-height: 1.4; white-space: nowrap;
+  color: #002D72; border: 1px solid #c9d3e0; border-radius: 3px;
+}
+.venues a:hover { color: #fff; background: #002D72; border-color: #002D72; }
+
+/* ---------- News ---------- */
+ul.news-list { list-style: none; padding: 0; margin: 0 0 10px; }
+ul.news-list li {
+  display: flex;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #ececec;
+}
+ul.news-list li:last-child { border-bottom: 0; }
+.news-date {
+  flex: 0 0 94px;
+  font-weight: 600;
+  color: #002D72;
+  white-space: nowrap;
+}
+.highlight { color: #e74d3c; font-weight: 600; }
+
+/* ---------- Publications ---------- */
+.publications { margin-top: 0.5rem; }
+.publications ol.bibliography li { padding: 6px 0; margin-bottom: 10px; border-radius: 6px; transition: background-color 0.6s ease; }
+.publications ol.bibliography li:target { background-color: #fff8e1; }
+.publications ol.bibliography li .title { font-size: 21px; line-height: 1.35; }
+.publications ol.bibliography li .author,
+.publications ol.bibliography li .periodical { font-size: 18px; line-height: 1.4; }
+.publications ol.bibliography li .author strong { color: #002D72; font-weight: 600; }
+.publications ol.bibliography li .periodical { margin: 1px 0 3px; }
+.publications ol.bibliography li .abbr abbr.badge-preprint { background-color: #6c7a89; }
+.publications ol.bibliography li .links a.btn {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: 2px;
+}
+.pub-status { display: block; color: #e74d3c; }
+.pub-award { color: #e74d3c; font-weight: 600; font-style: italic; font-size: 16px; margin-left: 4px; white-space: nowrap; }
+
+/* ---------- Footer line ---------- */
+.last-update { font-size: 15px; color: #999; margin: 30px 0 0; }
+
+/* ---------- Small screens ---------- */
+@media screen and (max-width: 960px) {
+  body { font-size: 18px; }
+  h2.section-title { font-size: 28px; }
+  .theme h3 { font-size: 21px; }
+}
+@media screen and (max-width: 600px) {
+  ul.news-list li { flex-direction: column; gap: 0; }
+  .news-date { flex-basis: auto; }
+  .publications ol.bibliography li .abbr { height: auto; }
+}

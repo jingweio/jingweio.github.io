@@ -1,30 +1,29 @@
-# Basic Information 
+# Basic Information
 title: Jingwei Guo
-position: Postdoc Researcher
-affiliation: King Abdullah University of Science and Technology
-# subaffiliation: Life Simulation Research Center
-# affiliation_link: https://www.liverpool.ac.uk
-# subaffiliation_link: https://www.baai.ac.cn/english.html
-#affiliation_logo: ./assets/img/university-of-liverpool-logo-vector.png
+position: Postdoctoral Fellow
+affiliation: King Abdullah University of Science and Technology (KAUST)
+affiliation_link: https://www.kaust.edu.sa/en/
+# Optional logo shown at the left of the top navigation bar (rendered only when set).
+# affiliation_logo: ./assets/img/university-of-liverpool-logo-vector.png
 email: jingweiguo19 (at) outlook.com
 email2: jingweiguo19 (at) gmail.com
-country: Saudi Arabia
-# address_link: https://www.google.fr/maps/place/中国北京市海淀区成府路150号+邮政编码:+100190/@39.99228,116.3274551,17z/data=!3m1!4b1!4m6!3m5!1s0x35f0540346b143f5:0x572fb1956cdfaae3!8m2!3d39.99228!4d116.33003!16s%2Fg%2F11dzpstk5f?entry=ttu&g_ep=EgoyMDI1MDEyMC4wIKXMDSoASAFQAw%3D%3D
+country: Thuwal, Saudi Arabia
 
 # Search Engine Optimization (SEO)
-keywords: jingwei guo, guo jingwei, guojingwei, jingweiguo
-canonical: https://minimal-light-theme.yliu.me/
-description: Jingwei Guo is a Postdoctoral Fellow at King Abdullah University of Science and Technology (KAUST).
+keywords: jingwei guo, guo jingwei, guojingwei, jingweiguo, KAUST, protein design, out-of-distribution generalization, test-time learning, test-time adaptation, recursive self-improvement, agentic AI, graph neural networks
+canonical: https://jingweio.github.io/
+description: Jingwei Guo is a Postdoctoral Fellow at King Abdullah University of Science and Technology (KAUST), working on out-of-distribution generalization in protein design through test-time learning and recursive self-improvement of agentic design systems.
 
 # The option is used to enable the Johns Hopkins template.
 enable_hopkins_logo: false
 
-# The option is used to show the last update time.
-enable_last_update: false
+# Show a "Last updated" line (taken from the site build time) at the bottom of the page.
+enable_last_update: true
 
 # Links
-# cv_link: https://jingweio.github.io/assets/files/jingwei_cv.pdf
-google_scholar: https://scholar.google.com/citations?user=5qlAKK0AAAAJ&hl=zh-CN&oi=ao
+# cv_link: point this at a public version of the CV only (never the internal CV with unpublished manuscripts).
+# cv_link: ./assets/files/jingwei_cv_public.pdf
+google_scholar: https://scholar.google.com/citations?user=5qlAKK0AAAAJ&hl=en
 github_link: https://github.com/jingweio
 # linkedin: https://www.linkedin.com/in/jingwei-su-184965198/
 # researchgate: https://www.researchgate.net/profile/jingwei-Su-2
@@ -75,3 +74,5 @@ exclude:
   - CNAME
   - vendor
   - .bundle
+  - serve-local.cmd
+  - google_scholar_crawler

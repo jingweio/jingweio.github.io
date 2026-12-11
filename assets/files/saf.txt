@@ -1,7 +1,11 @@
 @article{guo2026rethinking,
-  title={Rethinking spectral graph neural networks with spatially adaptive filtering},
+  title={Rethinking Spectral Graph Neural Networks with Spatially Adaptive Filtering},
   author={Guo, Jingwei and Huang, Kaizhu and Yi, Xinping and Su, Zixian and Zhang, Rui},
   journal={IEEE Transactions on Neural Networks and Learning Systems},
+  volume={37},
+  number={9},
+  pages={4696--4710},
   year={2026},
-  publisher={IEEE}
+  publisher={IEEE},
+  doi={10.1109/TNNLS.2026.3673098}
 }

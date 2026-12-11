@@ -1,0 +1,44 @@
+# All news items, newest first. Keep every record here — nothing needs deleting.
+#
+# The homepage shows only the current calendar year and the two before it
+# (e.g. 2026, 2025, 2024). Filtering happens twice:
+#   * at build time, from the site build date, and
+#   * in the browser, from the visitor's clock, so a page that has not been
+#     rebuilt for a while still drops items that have aged out.
+#
+# date: "YYYY-MM" (quoted).  text: HTML.
+
+- date: "2026-09"
+  text: >-
+    <a href="./#pub-cardiolens">CardioLens</a>, a benchmark assessing multimodal LLMs on cardiac MRI, is accepted at
+    <a href="https://neurips.cc/virtual/2026/poster/139679" target="_blank" rel="noopener noreferrer">NeurIPS 2026</a>.
+
+- date: "2026-05"
+  text: >-
+    Joined <a href="https://www.kaust.edu.sa/en/">KAUST</a> as a Postdoctoral Fellow with
+    <a href="https://www.kaust.edu.sa/en/study/faculty/xin-gao">Prof. Xin Gao</a>, working on
+    out-of-distribution generalization in protein design.
+
+- date: "2026-03"
+  text: >-
+    <a href="./#pub-saf">"Rethinking Spectral Graph Neural Networks with Spatially Adaptive Filtering"</a>
+    is accepted by <a href="https://doi.org/10.1109/TNNLS.2026.3673098" target="_blank" rel="noopener noreferrer">IEEE TNNLS</a>.
+
+- date: "2024-09"
+  text: >-
+    Joined <a href="https://www.alibabagroup.com/en-US/">Alibaba Group</a> (Taobao &amp; Tmall Group) as an
+    Algorithm Engineer, working on large-scale advertising ranking.
+
+- date: "2024-09"
+  text: >-
+    <a href="./#pub-esgnn">"ES-GNN: Generalizing Graph Neural Networks Beyond Homophily with Edge Splitting"</a>
+    is accepted by <a href="https://doi.org/10.1109/TPAMI.2024.3459932" target="_blank" rel="noopener noreferrer">IEEE TPAMI</a>.
+
+- date: "2024-06"
+  text: >-
+    Successfully defended my Ph.D. thesis at the University of Liverpool.
+
+- date: "2023-12"
+  text: >-
+    <a href="./#pub-realistic-tta">"Unraveling Batch Normalization for Realistic Test-Time Adaptation"</a>
+    is accepted by <a href="https://doi.org/10.1609/aaai.v38i13.29436" target="_blank" rel="noopener noreferrer">AAAI 2024</a> (<strong class="highlight">oral presentation</strong>).

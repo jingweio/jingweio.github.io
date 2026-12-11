@@ -1,0 +1,143 @@
+<h2 id="research" class="section-title">Research Trajectory</h2>
+
+{%- comment -%}
+  Research Trajectory, drawn natively in HTML + SVG.
+  Columns follow time (Ph.D. → industry → KAUST). Cards are ordinary HTML;
+  assets/js/trajectory.js reads each card's data-links and draws the curved
+  connectors (plus labels) between the rendered cards. When the content
+  column is narrower than 820px the graph collapses into a vertical sequence
+  and each card's "tj-next" line states the connection in words instead.
+{%- endcomment -%}
+<div class="trajectory" role="figure" aria-labelledby="research">
+  <div class="tj-canvas">
+    <svg class="tj-links" aria-hidden="true" focusable="false"></svg>
+
+    <div class="tj-col tj-col--phd">
+      <div class="tj-node" id="tj-graph" style="--c:#2f6db5"
+           data-links='[{"to":"tj-model","label":"structure-aware modeling","at":0.4}]'>
+        <span class="tj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M7.3 14.8 10.7 8.2M13.3 8.2l3.4 6.6M8.5 17h7"/></svg></span>
+        <span class="tj-kicker">Beyond structural assumptions</span>
+        <span class="tj-name">Graph Learning</span>
+        <span class="tj-desc">Generalizing beyond homophily and fixed connectivity</span>
+        <span class="tj-chips">
+          <a href="./#pub-lgd">LGD-GCN <small>TNNLS'22</small></a>
+          <a href="./#pub-dsf">DSF <small>WWW'23</small></a>
+          <a href="./#pub-esgnn">ES-GNN <small>TPAMI'24</small></a>
+          <a href="./#pub-saf">SAF <small>TNNLS'26</small></a>
+        </span>
+        <span class="tj-next">Ph.D. 2024 → carried into protein design as <em>structure-aware modeling</em></span>
+      </div>
+
+      <div class="tj-node" id="tj-tta" style="--c:#5a54b4"
+           data-links='[{"to":"tj-model","label":"task-specific adaptation","from":0.22,"at":0.6},{"to":"tj-medical","label":"clinical deployment","from":0.72,"at":0.5}]'>
+        <span class="tj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15c2.2 0 2.2-6 4.5-6S9.8 15 12 15s2.2-6 4.5-6S18.8 15 21 15"/><path d="M17 4.5h4v4"/></svg></span>
+        <span class="tj-kicker">Beyond distributional assumptions</span>
+        <span class="tj-name">Test-Time Adaptation</span>
+        <span class="tj-desc">Adapting online to realistic, shifting data streams</span>
+        <span class="tj-chips">
+          <a href="./#pub-realistic-tta">TEMA <small>AAAI'24 Oral</small></a>
+          <a href="./#pub-unmixing-tta">FreDA <small>under revision</small></a>
+        </span>
+        <span class="tj-next">Ph.D. 2024 → carried into protein design as <em>task-specific adaptation</em></span>
+      </div>
+
+      <div class="tj-legend" aria-hidden="true">
+        <span><i class="tj-key"></i>method carried forward</span>
+        <span><i class="tj-key tj-key--dashed"></i>indirect influence</span>
+      </div>
+    </div>
+
+    <div class="tj-col tj-col--mid">
+      <div class="tj-node" id="tj-medical" style="--c:#8a4fae"
+           data-links='[{"to":"tj-core","label":"real-world grounding","dashed":true}]'>
+        <span class="tj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+        <span class="tj-kicker">Deployment in practice</span>
+        <span class="tj-name">Medical AI</span>
+        <span class="tj-desc">The clinical reality gap</span>
+        <span class="tj-chips">
+          <a href="./#pub-survey">Survey <small>under revision</small></a>
+          <a href="./#pub-cardiolens">CardioLens <small>NeurIPS'26</small></a>
+        </span>
+        <span class="tj-next">Branches from test-time adaptation → informs <em>real-world grounding</em></span>
+      </div>
+
+      <div class="tj-node" id="tj-ranking" style="--c:#b07d1a"
+           data-links='[{"to":"tj-workflow","label":"multi-objective decisions"}]'>
+        <span class="tj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-4M20 20V5"/></svg></span>
+        <span class="tj-kicker">Algorithm Engineer · Alibaba Group</span>
+        <span class="tj-name">Large-Scale Ranking &amp; Optimization</span>
+        <span class="tj-desc">Context-aware CTR correction and cross-scenario multi-objective exposure allocation.</span>
+        <span class="tj-next">2024–2026 → carried into protein design as <em>multi-objective decision-making</em></span>
+      </div>
+    </div>
+
+    <div class="tj-hub" style="--c:#d14334">
+      <span class="tj-pill">Current focus</span>
+      <span class="tj-hub-name">AI for Protein Design</span>
+      <span class="tj-hub-sub">Out-of-distribution generalization</span>
+
+      <div class="tj-level" id="tj-model">
+        <span class="tj-level-kicker">Model level</span>
+        <span class="tj-level-name">Test-time learning</span>
+      </div>
+
+      <div class="tj-core" id="tj-core">
+        <span class="tj-loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg></span>
+        <span class="tj-core-text">co-evolve</span>
+      </div>
+
+      <div class="tj-level" id="tj-workflow">
+        <span class="tj-level-kicker">Workflow level</span>
+        <span class="tj-level-name">Recursive self-improvement of agentic design systems</span>
+      </div>
+    </div>
+
+    <div class="tj-axis">
+      <div class="tj-era"><span class="tj-era-years">2024</span><span class="tj-era-name">Ph.D. · University of Liverpool</span></div>
+      <div class="tj-era"><span class="tj-era-years">2024 – 2026</span><span class="tj-era-name">Algorithm Engineer · Alibaba Group</span></div>
+      <div class="tj-era tj-era--now"><span class="tj-era-years">2026 – present</span><span class="tj-era-name">Postdoc · KAUST</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="themes-wrap"><div class="themes">
+
+  <article class="theme theme--current">
+    <div class="theme-head">
+      <span class="theme-tag">Current focus</span>
+      <h3>OOD Generalization in Protein Design</h3>
+    </div>
+    <p class="theme-intro">Pretrained protein models and predefined design workflows may not generalize to unseen targets and design objectives. I address this challenge at two complementary levels:</p>
+    <ul class="theme-contrib">
+      <li><strong>Model-level adaptation.</strong> Test-time learning.</li>
+      <li><strong>Workflow-level adaptation.</strong> Recursive self-improvement (RSI) of design agents.</li>
+    </ul>
+  </article>
+
+  <article class="theme">
+    <div class="theme-head">
+      <h3>Generalization beyond Structural Assumptions</h3>
+    </div>
+    <p class="theme-intro">My research investigates how graph neural networks can generalize beyond the structural assumptions underlying information propagation.</p>
+    <ul class="theme-contrib">
+      <li><strong>Beyond homophily.</strong> <span class="venues"><a href="./#pub-lgd">TNNLS'22</a><a href="./#pub-esgnn">TPAMI'24</a></span></li>
+      <li><strong>Regional structural heterogeneity.</strong> <span class="venues"><a href="./#pub-dsf">WWW'23</a></span></li>
+      <li><strong>Beyond fixed connectivity.</strong> <span class="venues"><a href="./#pub-saf">TNNLS'26</a></span></li>
+    </ul>
+  </article>
+
+  <article class="theme">
+    <div class="theme-head">
+      <h3>Adaptation under Realistic Deployment Constraints</h3>
+    </div>
+    <p class="theme-intro">My research explores reliable model adaptation to heterogeneous and evolving data distributions under practical deployment constraints.</p>
+    <ul class="theme-contrib">
+      <li><strong>Small, low-diversity batches.</strong> <span class="venues"><a href="./#pub-realistic-tta">AAAI'24 Oral</a></span></li>
+      <li><strong>Mixed data streams.</strong> <span class="venues"><a href="./#pub-unmixing-tta">TNNLS (under revision)</a></span></li>
+      <li><strong>The clinical reality gap.</strong> <span class="venues"><a href="./#pub-survey">Survey</a><a href="./#pub-cardiolens">NeurIPS'26</a></span></li>
+    </ul>
+  </article>
+
+</div></div>
+
+<script src="./assets/js/trajectory.js" defer></script>

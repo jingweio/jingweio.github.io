@@ -2,19 +2,21 @@
 layout: homepage
 ---
 
-<h1 id="about-me"></h1>
+<h2 id="about-me" class="section-title section-title--first">Short Bio</h2>
 
-<h2 style="margin: 60px 0px 10px;">Short Bio</h2>
+I am currently a Postdoctoral Fellow at [King Abdullah University of Science and Technology (KAUST)](https://www.kaust.edu.sa/en/), supervised by [Prof. Xin Gao](https://www.kaust.edu.sa/en/study/faculty/xin-gao). Before joining KAUST in May 2026, I worked as an Algorithm Engineer at [Alibaba Group](https://www.alibabagroup.com/en-US/). I received my Ph.D. in Computer Science from the [University of Liverpool](https://www.liverpool.ac.uk/) in 2024, under the supervision of [Prof. Kaizhu Huang](https://sites.google.com/view/kaizhu-huang-homepage) and [Prof. Xinping Yi](https://sites.google.com/site/xinpingyi00/).
 
-I am currently a Postdoctoral Fellow at [King Abdullah University of Science and Technology (KAUST)](https://www.kaust.edu.sa/en/) supervised by [Prof. Xin Gao](https://www.kaust.edu.sa/en/study/faculty/xin-gao). Before joining KAUST in May 2026, I worked as an Algorithm Engineer at [Alibaba Group](https://www.alibabagroup.com/en-US/) from September 2024, where I focused on advertisement and recommendation systems. I received my PhD in Computer Science from the University of Liverpool in 2024, under the supervision of [Prof. Kaizhu Huang](https://sites.google.com/view/kaizhu-huang-homepage) and [Prof. Xinping Yi](https://sites.google.com/site/xinpingyi00/). My earlier research explored machine learning under real-world heterogeneity, including graph learning and online distribution shift adaptation ([a brief intro](https://jingweio.github.io/assets/files/selfIntro_JingweiGuo.pdf)). My current research interests center on AI for protein science and agentic workflows for protein design.
+My earlier research explored two complementary directions: understanding why models fail to generalize beyond their underlying assumptions (graph neural networks, GNNs) and how they can adapt to changing environments (test-time adaptation, TTA). These research directions naturally extend to my current research on out-of-distribution (OOD) generalization in protein design. I approach this challenge at two levels: model-level adaptation through test-time learning and workflow-level adaptation through recursive self-improvement (RSI) of agentic design systems. My research seeks to enable protein models and design workflows to co-evolve in response to task-specific requirements and design feedback.
 
-## Research Interest
+<div class="interest-tags">
+  <span>Protein Design</span>
+  <span>OOD Generalization</span>
+  <span>Test-Time Learning/Training/Adaptation</span>
+  <span>Recursive Self-Improvement (RSI)</span>
+</div>
 
-- **Protein Design**
-- **Graph Machine Learning** 
-- **Transfer Learning**
-- **Medical Image Analysis**
+{% include research.html %}
 
-{% include_relative _includes/news.md %}
+{% include news.html %}
 
-{% include_relative _includes/publications.md %}
+{% include publications.html %}

@@ -1,0 +1,6 @@
+@inproceedings{su2026cardiolens,
+  title={{CardioLens}: Revealing the Clinical Reality Gap of {MLLMs} via Multi-Sequence Cardiac {MRI} Evaluations},
+  author={Su, Zixian and Zhang, Hongkai and Gao, Fan and Su, Encheng and Qu, Taiping and Guo, Jingwei and Zhang, Nan and Wang, Hui and Zhou, Zhen and Bo, Kairui and Chen, Yan and Ren, Yue and Li, Shuai and Xu, Lei and Zhang, Henggui},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2026}
+}
